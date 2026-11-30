@@ -1,12 +1,18 @@
+#include <string>
 #include "tokens.hpp"
 #include "output.hpp"
 
-int main() {
-    enum tokentype token;
+/* defined in scanner.lex: decoded value of the last STRING token */
+extern std::string g_string_value;
 
-    // read tokens until the end of file is reached
-    while ((token = static_cast<tokentype>(yylex()))) {
-        // your code here
+int main() {
+    int token;
+    while ((token = yylex())) {
+        if (token == STRING) {
+            output::printToken(yylineno, STRING, g_string_value.c_str());
+        } else {
+            output::printToken(yylineno, static_cast<tokentype>(token), yytext);
+        }
     }
     return 0;
 }
